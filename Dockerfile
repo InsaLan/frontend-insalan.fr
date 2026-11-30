@@ -15,3 +15,4 @@ RUN npm ci && \
 FROM nginx/nginx-unprivileged:1.31-alpine
 
 COPY --from=build /src/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
