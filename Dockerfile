@@ -1,12 +1,13 @@
-FROM node:20-alpine
+FROM node:20-alpine AS build
 
 
 # Build from source
 COPY . /src
 WORKDIR /src
 
-RUN chown -R 1000:1000 /src
+RUN npm ci && \
+    npm run build
 
-USER node
+FROM nginx/nginx-unprivileged:1.31-alpine
 
-ENTRYPOINT ["./entrypoint.sh"]
+COPY --from=build /src/dist /usr/share/nginx/html
