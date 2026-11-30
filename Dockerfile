@@ -1,5 +1,9 @@
 FROM node:20-alpine AS build
 
+ARG VITE_API_URL
+ARG NODE_ENV
+ARG VITE_WEBSITE_HOST
+ARG VITE_SESSION_COOKIE_AGE
 
 # Build from source
 COPY . /src
