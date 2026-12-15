@@ -142,12 +142,12 @@ const goForward = () => {
   currentDate.value = addDays(currentDate.value, nbDays.value);
 };
 
-const getEventsForDay = (day: Date) => events.value.filter(
-  (event) => isWithinInterval(event.start, { start: startOfDay(day), end: endOfDay(day) })
-    || isWithinInterval(event.end, { start: startOfDay(day), end: endOfDay(day) }),
-);
-
 const START_HOURE = 8; // Start displaying events at 8 am;
+
+const getEventsForDay = (day: Date) => events.value.filter(
+  (event) => isWithinInterval(event.start, { start: setHours(startOfDay(day), START_HOURE), end: endOfDay(day) })
+    || isWithinInterval(event.end, { start: setHours(startOfDay(day), START_HOURE), end: endOfDay(day) }),
+);
 
 const getEventStyle = (event: Event, day: Date) => {
   const offset = 0.08;
